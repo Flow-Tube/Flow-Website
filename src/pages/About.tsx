@@ -79,7 +79,7 @@ export function About() {
     ]
 
     return (
-        <div className="relative min-h-screen bg-bg-primary text-text-primary flex flex-col">
+        <div className="relative min-h-screen text-text-primary flex flex-col">
             <Header />
 
             <main className="flex-1 w-full pt-32 md:pt-40 pb-24">
@@ -88,7 +88,7 @@ export function About() {
                         <p className="kicker mb-5">About</p>
                         <h1 className="text-5xl md:text-7xl font-semibold tracking-[-0.035em] leading-[0.98] mb-6">
                             Why Flow{' '}
-                            <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">exists.</span>
+                            <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">exists.</span>
                         </h1>
                         <p className="text-lg md:text-xl text-text-secondary leading-relaxed max-w-3xl">
                             Flow was born out of frustration. Frustration with the modern web, where algorithms are optimized for watch-time and engagement rather than your actual interests.
@@ -121,7 +121,7 @@ export function About() {
                                 <p className="kicker mb-3">Owner &amp; Maintainer</p>
                                 <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] leading-tight">
                                     The person{' '}
-                                    <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">behind it.</span>
+                                    <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">behind it.</span>
                                 </h2>
                             </div>
 
@@ -170,7 +170,7 @@ export function About() {
                                     <p className="kicker mb-3">Contributors</p>
                                     <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] leading-tight">
                                         {contributors.length > 0 ? `${contributors.length} people` : 'Everyone'} who helped{' '}
-                                        <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">build it.</span>
+                                        <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">build it.</span>
                                     </h2>
                                 </div>
                                 <div className="md:col-span-8 flex flex-col gap-6">
@@ -266,7 +266,7 @@ export function About() {
                                 <p className="kicker mb-4">Get involved</p>
                                 <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] leading-tight mb-3">
                                     Want to see your face{' '}
-                                    <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">up there?</span>
+                                    <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">up there?</span>
                                 </h2>
                                 <p className="text-text-secondary max-w-xl leading-relaxed">
                                     Pick up an issue, send a pull request, or help translate Flow into your language.

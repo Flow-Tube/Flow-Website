@@ -214,7 +214,7 @@ export function Download() {
     const detectedLabel = device ? describeDevice(device) : null
 
     return (
-        <div className="relative min-h-screen bg-bg-primary text-text-primary flex flex-col">
+        <div className="relative min-h-screen text-text-primary flex flex-col">
             <Header />
 
             <main className="flex-1 w-full pt-32 md:pt-40 pb-24">
@@ -223,7 +223,7 @@ export function Download() {
                         <p className="kicker mb-5">Download</p>
                         <h1 className="text-5xl md:text-7xl font-semibold tracking-[-0.035em] leading-[0.98] mb-6">
                             Get Flow{' '}
-                            <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">
+                            <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">
                                 for {TARGETS.find(t => t.id === target)?.label}.
                             </span>
                         </h1>

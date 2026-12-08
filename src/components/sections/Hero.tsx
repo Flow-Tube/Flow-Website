@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Heart } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { BlurText } from '@/components/ui/blur-text'
 import { useStatsState, formatCompact } from '@/lib/useStats'
 import { useLatestVersion } from '@/lib/useLatestVersion'
 
@@ -26,7 +27,7 @@ export function Hero() {
     return (
         <section
             id="hero"
-            className="relative h-[100svh] min-h-[680px] flex flex-col overflow-hidden bg-bg-primary border-b border-border-subtle"
+            className="relative h-[100svh] min-h-[680px] flex flex-col overflow-hidden"
         >
             <div className="absolute inset-0 hero-glow pointer-events-none" aria-hidden="true" />
 
@@ -37,9 +38,9 @@ export function Hero() {
                     transition={{ delay: 0.1, duration: 0.7, ease }}
                     className="text-[clamp(2.75rem,6vw,4.75rem)] font-semibold tracking-[-0.035em] leading-[0.98] text-text-primary mb-6"
                 >
-                    Watch on your terms,
+                    <BlurText as="span" text="Watch on your terms," trigger="mount" stagger={0.07} blur={10} />
                     <br />
-                    <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">not theirs.</span>
+                    <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">not theirs.</span>
                 </motion.h1>
 
                 <motion.p
@@ -86,7 +87,7 @@ export function Hero() {
                 initial={reduceMotion ? false : { opacity: 0, y: 20, filter: 'blur(4px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 transition={{ delay: 0.45, duration: 0.9, ease }}
-                className="relative z-10 flex-1 flex justify-center items-start gap-7 mt-12 md:mt-14 px-4"
+                className="hero-phones relative z-10 flex-1 flex justify-center items-start gap-7 mt-12 md:mt-14 px-4"
                 aria-hidden="true"
             >
                 {heroScreens.map(screen => (

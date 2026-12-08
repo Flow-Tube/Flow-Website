@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button'
 
 export function FinalCTA() {
     return (
-        <Section id="final-cta" fullHeight={false} className="py-24 md:py-32 bg-bg-primary">
+        <Section id="final-cta" fullHeight={false} className="py-16 md:py-24">
             <div className="section-content relative z-10 max-w-5xl">
                 <div className="text-center">
                     <div className="mb-10">

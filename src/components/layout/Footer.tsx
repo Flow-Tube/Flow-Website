@@ -195,6 +195,7 @@ export function Footer() {
                         <p className="kicker">
                             <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer" className="hover:text-text-primary transition-colors">GPL-3.0</a>
                             {' '}&middot; &copy; {new Date().getFullYear()} Flow
+                            {' '}&middot; Build {__BUILD_NUMBER__} ({__BUILD_SHA__})
                         </p>
                     </div>
 
