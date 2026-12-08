@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Section } from '@/components/layout/Section'
 import { FadeIn } from '@/components/ui/TextReveal'
 import { cn } from '@/lib/utils'
+import { FeaturesBento } from './FeaturesBento'
 
 interface FeatureGroup {
     id: string
@@ -98,7 +99,7 @@ export function Features() {
     }
 
     return (
-        <Section id="features" fullHeight={false} className="bg-bg-primary border-b border-border-subtle py-24 md:py-32">
+        <Section id="features" fullHeight={false} className="py-16 md:py-24">
             <div className="max-w-7xl mx-auto px-4 md:px-8">
                 <FadeIn>
                     <div className="mb-12 md:mb-16 max-w-3xl">
@@ -112,6 +113,10 @@ export function Features() {
                         </p>
                     </div>
                 </FadeIn>
+
+                <FeaturesBento />
+
+                <p className="kicker mb-4">All features</p>
 
                 <FadeIn delay={0.05}>
                     <div role="tablist" aria-label="Feature groups" className="flex flex-wrap gap-x-2 border-b border-border-subtle">

@@ -10,7 +10,7 @@ import { Footer } from '@/components/layout/Footer'
 
 export function Home() {
     return (
-        <div className="relative min-h-screen bg-bg-primary text-text-primary">
+        <div className="relative min-h-screen text-text-primary">
             <Header />
 
             <main className="w-full relative z-0">

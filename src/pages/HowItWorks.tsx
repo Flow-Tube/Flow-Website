@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Compass, GraduationCap, Headphones, Moon, Popcorn, Radio, Sprout, Target, Waves, Zap } from 'lucide-react'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { FadeIn } from '@/components/ui/TextReveal'
@@ -381,16 +381,16 @@ function BoredomSlider() {
 }
 
 const personas = [
-    { emoji: '🌱', name: 'The Initiate', text: 'Just getting started. Your profile is still forming.', rule: 'Under 15 interactions' },
-    { emoji: '🎧', name: 'The Audiophile', text: 'You use Flow mostly for Music. The vibe is everything.', rule: 'Music is over 40% of your topics' },
-    { emoji: '🔴', name: 'The Livewire', text: 'You love the raw energy of Livestreams and premieres.', rule: 'Mostly live and premieres' },
-    { emoji: '🦉', name: 'The Night Owl', text: 'You thrive in the dark. Most watching happens after midnight.', rule: 'Nights over 1.5× your mornings' },
-    { emoji: '🍿', name: 'The Binger', text: 'Once you start, you can\'t stop. Massive content waves.', rule: '500+ interactions, fast-paced' },
-    { emoji: '🎓', name: 'The Scholar', text: 'High-complexity content. Here to grow, not just be entertained.', rule: 'Mostly dense, complex videos' },
-    { emoji: '🤿', name: 'The Deep Diver', text: 'Long-form video essays and documentaries are your world.', rule: 'Mostly long videos' },
-    { emoji: '⚡', name: 'The Skimmer', text: 'Fast-paced, short content. Dopamine on demand.', rule: 'Short and fast-paced' },
-    { emoji: '🎯', name: 'The Specialist', text: 'Laser-focused on a few niches. You know what you like.', rule: 'A few topics far ahead of the rest' },
-    { emoji: '🧭', name: 'The Explorer', text: 'Chaotic and beautiful. A bit of everything.', rule: 'None of the above' },
+    { icon: Sprout, name: 'The Initiate', text: 'Just getting started. Your profile is still forming.', rule: 'Under 15 interactions' },
+    { icon: Headphones, name: 'The Audiophile', text: 'You use Flow mostly for Music. The vibe is everything.', rule: 'Music is over 40% of your topics' },
+    { icon: Radio, name: 'The Livewire', text: 'You love the raw energy of Livestreams and premieres.', rule: 'Mostly live and premieres' },
+    { icon: Moon, name: 'The Night Owl', text: 'You thrive in the dark. Most watching happens after midnight.', rule: 'Nights over 1.5× your mornings' },
+    { icon: Popcorn, name: 'The Binger', text: 'Once you start, you can\'t stop. Massive content waves.', rule: '500+ interactions, fast-paced' },
+    { icon: GraduationCap, name: 'The Scholar', text: 'High-complexity content. Here to grow, not just be entertained.', rule: 'Mostly dense, complex videos' },
+    { icon: Waves, name: 'The Deep Diver', text: 'Long-form video essays and documentaries are your world.', rule: 'Mostly long videos' },
+    { icon: Zap, name: 'The Skimmer', text: 'Fast-paced, short content. Dopamine on demand.', rule: 'Short and fast-paced' },
+    { icon: Target, name: 'The Specialist', text: 'Laser-focused on a few niches. You know what you like.', rule: 'A few topics far ahead of the rest' },
+    { icon: Compass, name: 'The Explorer', text: 'Chaotic and beautiful. A bit of everything.', rule: 'None of the above' },
 ]
 
 const chapters = [
@@ -409,7 +409,7 @@ const chapters = [
 
 export function HowItWorks() {
     return (
-        <div className="relative min-h-screen bg-bg-primary text-text-primary flex flex-col">
+        <div className="relative min-h-screen text-text-primary flex flex-col">
             <Header />
 
             <main className="flex-1 w-full pt-32 md:pt-40 pb-24">
@@ -418,7 +418,7 @@ export function HowItWorks() {
                         <p className="kicker mb-5">How it works</p>
                         <h1 className="text-5xl md:text-7xl font-semibold tracking-[-0.035em] leading-[0.98] mb-6">
                             FlowNeuro,{' '}
-                            <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">in detail.</span>
+                            <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">in detail.</span>
                         </h1>
                         <p className="text-lg md:text-xl text-text-secondary leading-relaxed max-w-3xl">
                             FlowNeuro is the recommendation engine inside Flow. It isn't an AI model: it keeps a list of topics
@@ -557,7 +557,7 @@ export function HowItWorks() {
                             <ul className="grid gap-2 sm:grid-cols-2">
                                 {personas.map(p => (
                                     <li key={p.name} className="rounded-xl border border-border-subtle bg-bg-primary px-4 py-3">
-                                        <span className="text-lg" aria-hidden="true">{p.emoji}</span>
+                                        <p.icon className="h-5 w-5 text-text-secondary" aria-hidden="true" />
                                         <p className="font-display text-[17px] font-semibold tracking-[-0.01em] text-text-primary">{p.name}</p>
                                         <p className="mt-0.5 text-[13px] text-text-secondary leading-snug">{p.text}</p>
                                         <p className="kicker mt-2">{p.rule}</p>
@@ -650,7 +650,7 @@ export function HowItWorks() {
                                 <p className="kicker mb-4">Open source</p>
                                 <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] leading-tight mb-3">
                                     Don't take our word{' '}
-                                    <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">for it.</span>
+                                    <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">for it.</span>
                                 </h2>
                                 <p className="text-text-secondary max-w-xl leading-relaxed">
                                     Every rule on this page is in the source, under GPL-3.0. Read it, question it, or send a pull request.
