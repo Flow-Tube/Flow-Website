@@ -106,52 +106,64 @@ function androidPick(assets: AndroidAsset[], flavor: Flavor, abi: Abi) {
     return assets.find(a => a.flavor === flavor && a.abi === abi) ?? null
 }
 
-const rowButtonClass = 'inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition-colors'
-const rowButtonSecondary = 'border border-border-subtle text-text-primary hover:border-text-primary'
-
-// `wide` text grows beside the button instead of pushing it onto its own line, for long commands.
-function RowFrame({ title, detail, wide, children }: { title: string; detail?: React.ReactNode; wide?: boolean; children: React.ReactNode }) {
+function Row({ title, detail, href, size, primary }: { title: string; detail?: string; href: string; size?: number; primary?: boolean }) {
     return (
         <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4">
-            <div className={cn('min-w-0', wide && 'flex-1 basis-64')}>
+            <div className="min-w-0">
                 <p className="font-display text-[17px] font-semibold tracking-[-0.01em] text-text-primary">{title}</p>
                 {detail && <p className="text-sm text-text-secondary">{detail}</p>}
             </div>
-            <div className="flex items-center gap-4">{children}</div>
+            <div className="flex items-center gap-4">
+                {size !== undefined && <span className="font-mono text-[12px] text-text-muted tabular-nums">{formatSize(size)}</span>}
+                <a
+                    href={href}
+                    className={cn(
+                        'inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition-colors',
+                        primary
+                            ? 'bg-text-primary text-bg-primary hover:opacity-90'
+                            : 'border border-border-subtle text-text-primary hover:border-text-primary'
+                    )}
+                >
+                    <DownloadIcon className="w-4 h-4" aria-hidden="true" />
+                    Download
+                </a>
+            </div>
         </li>
     )
 }
 
-function Row({ title, detail, href, size, primary }: { title: string; detail?: string; href: string; size?: number; primary?: boolean }) {
+function GroupHeading({ title, note }: { title: string; note?: React.ReactNode }) {
     return (
-        <RowFrame title={title} detail={detail}>
-            {size !== undefined && <span className="font-mono text-[12px] text-text-muted tabular-nums">{formatSize(size)}</span>}
-            <a href={href} className={cn(rowButtonClass, primary ? 'bg-text-primary text-bg-primary hover:opacity-90' : rowButtonSecondary)}>
-                <DownloadIcon className="w-4 h-4" aria-hidden="true" />
-                Download
-            </a>
-        </RowFrame>
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+            <h3 className="text-xl font-semibold tracking-[-0.02em] text-text-primary">{title}</h3>
+            {note && <span className="kicker">{note}</span>}
+        </div>
     )
 }
 
-function CommandRow({ title, command, copied, onCopy }: { title: string; command: string; copied: boolean; onCopy: () => void }) {
+function CopyCard({ label, value, copied, onCopy }: { label: string; value: string; copied: boolean; onCopy: () => void }) {
     return (
-        <RowFrame title={title} wide detail={<code className="font-mono text-[13px] break-all select-all">{command}</code>}>
-            <button type="button" onClick={onCopy} className={cn(rowButtonClass, rowButtonSecondary)}>
-                {copied ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
-                {copied ? 'Copied' : 'Copy'}
-            </button>
-        </RowFrame>
+        <div className="rounded-2xl border border-border-subtle bg-bg-card py-3 pl-5 pr-3">
+            <p className="kicker mb-1.5">{label}</p>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+                <code className="font-mono text-[13px] leading-relaxed text-text-primary break-all select-all">{value}</code>
+                <button
+                    type="button"
+                    onClick={onCopy}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-primary px-3 py-2 text-[13px] font-semibold text-text-primary hover:border-text-primary transition-colors"
+                >
+                    {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
+                    {copied ? 'Copied' : 'Copy'}
+                </button>
+            </div>
+        </div>
     )
 }
 
 function Group({ title, note, children }: { title: string; note?: React.ReactNode; children: React.ReactNode }) {
     return (
         <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                <h3 className="text-xl font-semibold tracking-[-0.02em] text-text-primary">{title}</h3>
-                {note && <span className="kicker">{note}</span>}
-            </div>
+            <GroupHeading title={title} note={note} />
             <ul className="rounded-2xl border border-border-subtle bg-bg-card divide-y divide-border-subtle">{children}</ul>
         </div>
     )
@@ -554,11 +566,12 @@ export function Download() {
                                         })()}
                                         {data.nightly.desktop && (
                                             <div>
-                                                <Group title="Fedora · dnf repository" note="Signed · updates with dnf">
+                                                <GroupHeading title="Fedora · dnf repository" note="Signed · updates with dnf" />
+                                                <div className="space-y-3">
                                                     {DNF_COMMANDS.map(({ title, command }) => (
-                                                        <CommandRow key={command} title={title} command={command} copied={copied === command} onCopy={() => copyText(command)} />
+                                                        <CopyCard key={command} label={title} value={command} copied={copied === command} onCopy={() => copyText(command)} />
                                                     ))}
-                                                </Group>
+                                                </div>
                                                 <p className="mt-4 text-sm text-text-secondary">
                                                     After that, <code className="font-mono text-[13px] text-text-primary">sudo dnf upgrade</code> keeps Flow Nightly up to date and Flow's own updater stays off.{' '}
                                                     <a href="https://github.com/Flow-Tube/Flow-Desktop/blob/main/docs/LINUX.md#updating-with-dnf" target="_blank" rel="noopener noreferrer" className={linkClass}>Older dnf, Silverblue and Beta</a>
@@ -579,20 +592,7 @@ export function Download() {
                                 </SectionHeader>
                                 <div className="space-y-3">
                                     {FINGERPRINTS.map(fp => (
-                                        <div key={fp.label} className="rounded-2xl border border-border-subtle bg-bg-card py-3 pl-5 pr-3">
-                                            <p className="kicker mb-1.5">{fp.label}</p>
-                                            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-                                                <code className="font-mono text-[13px] leading-relaxed text-text-primary break-all select-all">{fp.value}</code>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => copyText(fp.value)}
-                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-primary px-3 py-2 text-[13px] font-semibold text-text-primary hover:border-text-primary transition-colors"
-                                                >
-                                                    {copied === fp.value ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
-                                                    {copied === fp.value ? 'Copied' : 'Copy'}
-                                                </button>
-                                            </div>
-                                        </div>
+                                        <CopyCard key={fp.label} label={fp.label} value={fp.value} copied={copied === fp.value} onCopy={() => copyText(fp.value)} />
                                     ))}
                                 </div>
                                 <p className="mt-4 text-sm text-text-secondary">
