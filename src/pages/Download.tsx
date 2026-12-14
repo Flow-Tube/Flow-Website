@@ -73,6 +73,12 @@ const ABI_LABEL: Record<Abi, string> = {
     'armeabi-v7a': 'armeabi-v7a',
 }
 
+// Flow Nightly's signed dnf repository on Fedora; the Beta one starts with the next beta.
+const DNF_COMMANDS = [
+    { title: 'Add the repository', command: 'sudo dnf config-manager addrepo --from-repofile=https://flow-tube.github.io/Flow-Desktop/rpm/flow-desktop-nightly.repo' },
+    { title: 'Install Flow Nightly', command: 'sudo dnf install flow-desktop-nightly' },
+]
+
 const linkClass = 'font-semibold text-text-primary underline underline-offset-4 decoration-text-muted hover:decoration-text-primary'
 
 function formatSize(bytes: number) {
@@ -126,13 +132,38 @@ function Row({ title, detail, href, size, primary }: { title: string; detail?: s
     )
 }
 
+function GroupHeading({ title, note }: { title: string; note?: React.ReactNode }) {
+    return (
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+            <h3 className="text-xl font-semibold tracking-[-0.02em] text-text-primary">{title}</h3>
+            {note && <span className="kicker">{note}</span>}
+        </div>
+    )
+}
+
+function CopyCard({ label, value, copied, onCopy }: { label: string; value: string; copied: boolean; onCopy: () => void }) {
+    return (
+        <div className="rounded-2xl border border-border-subtle bg-bg-card py-3 pl-5 pr-3">
+            <p className="kicker mb-1.5">{label}</p>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+                <code className="font-mono text-[13px] leading-relaxed text-text-primary break-all select-all">{value}</code>
+                <button
+                    type="button"
+                    onClick={onCopy}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-primary px-3 py-2 text-[13px] font-semibold text-text-primary hover:border-text-primary transition-colors"
+                >
+                    {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
+                    {copied ? 'Copied' : 'Copy'}
+                </button>
+            </div>
+        </div>
+    )
+}
+
 function Group({ title, note, children }: { title: string; note?: React.ReactNode; children: React.ReactNode }) {
     return (
         <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                <h3 className="text-xl font-semibold tracking-[-0.02em] text-text-primary">{title}</h3>
-                {note && <span className="kicker">{note}</span>}
-            </div>
+            <GroupHeading title={title} note={note} />
             <ul className="rounded-2xl border border-border-subtle bg-bg-card divide-y divide-border-subtle">{children}</ul>
         </div>
     )
@@ -191,7 +222,7 @@ export function Download() {
         })
     }, [])
 
-    const copyFingerprint = async (value: string) => {
+    const copyText = async (value: string) => {
         try {
             await navigator.clipboard.writeText(value)
             setCopied(value)
@@ -533,6 +564,20 @@ export function Download() {
                                                 </Group>
                                             )
                                         })()}
+                                        {data.nightly.desktop && (
+                                            <div>
+                                                <GroupHeading title="Fedora · dnf repository" note="Signed · updates with dnf" />
+                                                <div className="space-y-3">
+                                                    {DNF_COMMANDS.map(({ title, command }) => (
+                                                        <CopyCard key={command} label={title} value={command} copied={copied === command} onCopy={() => copyText(command)} />
+                                                    ))}
+                                                </div>
+                                                <p className="mt-4 text-sm text-text-secondary">
+                                                    After that, <code className="font-mono text-[13px] text-text-primary">sudo dnf upgrade</code> keeps Flow Nightly up to date and Flow's own updater stays off.{' '}
+                                                    <a href="https://github.com/Flow-Tube/Flow-Desktop/blob/main/docs/LINUX.md#updating-with-dnf" target="_blank" rel="noopener noreferrer" className={linkClass}>Older dnf, Silverblue and Beta</a>
+                                                </p>
+                                            </div>
+                                        )}
                                     </div>
                                 </section>
                             )}
@@ -547,20 +592,7 @@ export function Download() {
                                 </SectionHeader>
                                 <div className="space-y-3">
                                     {FINGERPRINTS.map(fp => (
-                                        <div key={fp.label} className="rounded-2xl border border-border-subtle bg-bg-card py-3 pl-5 pr-3">
-                                            <p className="kicker mb-1.5">{fp.label}</p>
-                                            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-                                                <code className="font-mono text-[13px] leading-relaxed text-text-primary break-all select-all">{fp.value}</code>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => copyFingerprint(fp.value)}
-                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-primary px-3 py-2 text-[13px] font-semibold text-text-primary hover:border-text-primary transition-colors"
-                                                >
-                                                    {copied === fp.value ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
-                                                    {copied === fp.value ? 'Copied' : 'Copy'}
-                                                </button>
-                                            </div>
-                                        </div>
+                                        <CopyCard key={fp.label} label={fp.label} value={fp.value} copied={copied === fp.value} onCopy={() => copyText(fp.value)} />
                                     ))}
                                 </div>
                                 <p className="mt-4 text-sm text-text-secondary">
