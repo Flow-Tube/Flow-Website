@@ -73,6 +73,12 @@ const ABI_LABEL: Record<Abi, string> = {
     'armeabi-v7a': 'armeabi-v7a',
 }
 
+// Flow Nightly's signed dnf repository on Fedora; the Beta one starts with the next beta.
+const DNF_COMMANDS = [
+    'sudo dnf config-manager addrepo --from-repofile=https://flow-tube.github.io/Flow-Desktop/rpm/flow-desktop-nightly.repo',
+    'sudo dnf install flow-desktop-nightly',
+]
+
 const linkClass = 'font-semibold text-text-primary underline underline-offset-4 decoration-text-muted hover:decoration-text-primary'
 
 function formatSize(bytes: number) {
@@ -191,7 +197,7 @@ export function Download() {
         })
     }, [])
 
-    const copyFingerprint = async (value: string) => {
+    const copyText = async (value: string) => {
         try {
             await navigator.clipboard.writeText(value)
             setCopied(value)
@@ -533,6 +539,34 @@ export function Download() {
                                                 </Group>
                                             )
                                         })()}
+                                        {data.nightly.desktop && (
+                                            <div>
+                                                <h3 className="mb-3 text-xl font-semibold tracking-[-0.02em] text-text-primary">Fedora · dnf repository</h3>
+                                                <p className="mb-4 text-sm text-text-secondary">
+                                                    Add Flow's signed repository and <code className="font-mono text-[13px] text-text-primary">sudo dnf upgrade</code> keeps Flow Nightly up to date with the rest of your system. Flow's own updater stays off once it's set up.
+                                                </p>
+                                                <div className="space-y-3">
+                                                    {DNF_COMMANDS.map(command => (
+                                                        <div key={command} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border-subtle bg-bg-card py-3 pl-5 pr-3">
+                                                            <code className="font-mono text-[13px] leading-relaxed text-text-primary break-all select-all">{command}</code>
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => copyText(command)}
+                                                                className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-primary px-3 py-2 text-[13px] font-semibold text-text-primary hover:border-text-primary transition-colors"
+                                                            >
+                                                                {copied === command ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
+                                                                {copied === command ? 'Copied' : 'Copy'}
+                                                            </button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                                <p className="mt-3 text-sm text-text-secondary">
+                                                    Older dnf, Silverblue and the Beta repository:{' '}
+                                                    <a href="https://github.com/Flow-Tube/Flow-Desktop/blob/main/docs/LINUX.md#updating-with-dnf" target="_blank" rel="noopener noreferrer" className={linkClass}>Updating with dnf</a>
+                                                    <ArrowUpRight className="inline w-3.5 h-3.5 ml-0.5 align-[-2px]" aria-hidden="true" />
+                                                </p>
+                                            </div>
+                                        )}
                                     </div>
                                 </section>
                             )}
@@ -553,7 +587,7 @@ export function Download() {
                                                 <code className="font-mono text-[13px] leading-relaxed text-text-primary break-all select-all">{fp.value}</code>
                                                 <button
                                                     type="button"
-                                                    onClick={() => copyFingerprint(fp.value)}
+                                                    onClick={() => copyText(fp.value)}
                                                     className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-primary px-3 py-2 text-[13px] font-semibold text-text-primary hover:border-text-primary transition-colors"
                                                 >
                                                     {copied === fp.value ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
