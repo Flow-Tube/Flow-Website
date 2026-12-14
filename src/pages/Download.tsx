@@ -75,8 +75,8 @@ const ABI_LABEL: Record<Abi, string> = {
 
 // Flow Nightly's signed dnf repository on Fedora; the Beta one starts with the next beta.
 const DNF_COMMANDS = [
-    'sudo dnf config-manager addrepo --from-repofile=https://flow-tube.github.io/Flow-Desktop/rpm/flow-desktop-nightly.repo',
-    'sudo dnf install flow-desktop-nightly',
+    { title: 'Add the repository', command: 'sudo dnf config-manager addrepo --from-repofile=https://flow-tube.github.io/Flow-Desktop/rpm/flow-desktop-nightly.repo' },
+    { title: 'Install Flow Nightly', command: 'sudo dnf install flow-desktop-nightly' },
 ]
 
 const linkClass = 'font-semibold text-text-primary underline underline-offset-4 decoration-text-muted hover:decoration-text-primary'
@@ -106,29 +106,42 @@ function androidPick(assets: AndroidAsset[], flavor: Flavor, abi: Abi) {
     return assets.find(a => a.flavor === flavor && a.abi === abi) ?? null
 }
 
-function Row({ title, detail, href, size, primary }: { title: string; detail?: string; href: string; size?: number; primary?: boolean }) {
+const rowButtonClass = 'inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition-colors'
+const rowButtonSecondary = 'border border-border-subtle text-text-primary hover:border-text-primary'
+
+// `wide` text grows beside the button instead of pushing it onto its own line, for long commands.
+function RowFrame({ title, detail, wide, children }: { title: string; detail?: React.ReactNode; wide?: boolean; children: React.ReactNode }) {
     return (
         <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4">
-            <div className="min-w-0">
+            <div className={cn('min-w-0', wide && 'flex-1 basis-64')}>
                 <p className="font-display text-[17px] font-semibold tracking-[-0.01em] text-text-primary">{title}</p>
                 {detail && <p className="text-sm text-text-secondary">{detail}</p>}
             </div>
-            <div className="flex items-center gap-4">
-                {size !== undefined && <span className="font-mono text-[12px] text-text-muted tabular-nums">{formatSize(size)}</span>}
-                <a
-                    href={href}
-                    className={cn(
-                        'inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition-colors',
-                        primary
-                            ? 'bg-text-primary text-bg-primary hover:opacity-90'
-                            : 'border border-border-subtle text-text-primary hover:border-text-primary'
-                    )}
-                >
-                    <DownloadIcon className="w-4 h-4" aria-hidden="true" />
-                    Download
-                </a>
-            </div>
+            <div className="flex items-center gap-4">{children}</div>
         </li>
+    )
+}
+
+function Row({ title, detail, href, size, primary }: { title: string; detail?: string; href: string; size?: number; primary?: boolean }) {
+    return (
+        <RowFrame title={title} detail={detail}>
+            {size !== undefined && <span className="font-mono text-[12px] text-text-muted tabular-nums">{formatSize(size)}</span>}
+            <a href={href} className={cn(rowButtonClass, primary ? 'bg-text-primary text-bg-primary hover:opacity-90' : rowButtonSecondary)}>
+                <DownloadIcon className="w-4 h-4" aria-hidden="true" />
+                Download
+            </a>
+        </RowFrame>
+    )
+}
+
+function CommandRow({ title, command, copied, onCopy }: { title: string; command: string; copied: boolean; onCopy: () => void }) {
+    return (
+        <RowFrame title={title} wide detail={<code className="font-mono text-[13px] break-all select-all">{command}</code>}>
+            <button type="button" onClick={onCopy} className={cn(rowButtonClass, rowButtonSecondary)}>
+                {copied ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
+                {copied ? 'Copied' : 'Copy'}
+            </button>
+        </RowFrame>
     )
 }
 
@@ -541,29 +554,14 @@ export function Download() {
                                         })()}
                                         {data.nightly.desktop && (
                                             <div>
-                                                <h3 className="mb-3 text-xl font-semibold tracking-[-0.02em] text-text-primary">Fedora · dnf repository</h3>
-                                                <p className="mb-4 text-sm text-text-secondary">
-                                                    Add Flow's signed repository and <code className="font-mono text-[13px] text-text-primary">sudo dnf upgrade</code> keeps Flow Nightly up to date with the rest of your system. Flow's own updater stays off once it's set up.
-                                                </p>
-                                                <div className="space-y-3">
-                                                    {DNF_COMMANDS.map(command => (
-                                                        <div key={command} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border-subtle bg-bg-card py-3 pl-5 pr-3">
-                                                            <code className="font-mono text-[13px] leading-relaxed text-text-primary break-all select-all">{command}</code>
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => copyText(command)}
-                                                                className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-primary px-3 py-2 text-[13px] font-semibold text-text-primary hover:border-text-primary transition-colors"
-                                                            >
-                                                                {copied === command ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
-                                                                {copied === command ? 'Copied' : 'Copy'}
-                                                            </button>
-                                                        </div>
+                                                <Group title="Fedora · dnf repository" note="Signed · updates with dnf">
+                                                    {DNF_COMMANDS.map(({ title, command }) => (
+                                                        <CommandRow key={command} title={title} command={command} copied={copied === command} onCopy={() => copyText(command)} />
                                                     ))}
-                                                </div>
-                                                <p className="mt-3 text-sm text-text-secondary">
-                                                    Older dnf, Silverblue and the Beta repository:{' '}
-                                                    <a href="https://github.com/Flow-Tube/Flow-Desktop/blob/main/docs/LINUX.md#updating-with-dnf" target="_blank" rel="noopener noreferrer" className={linkClass}>Updating with dnf</a>
-                                                    <ArrowUpRight className="inline w-3.5 h-3.5 ml-0.5 align-[-2px]" aria-hidden="true" />
+                                                </Group>
+                                                <p className="mt-4 text-sm text-text-secondary">
+                                                    After that, <code className="font-mono text-[13px] text-text-primary">sudo dnf upgrade</code> keeps Flow Nightly up to date and Flow's own updater stays off.{' '}
+                                                    <a href="https://github.com/Flow-Tube/Flow-Desktop/blob/main/docs/LINUX.md#updating-with-dnf" target="_blank" rel="noopener noreferrer" className={linkClass}>Older dnf, Silverblue and Beta</a>
                                                 </p>
                                             </div>
                                         )}
