@@ -19,18 +19,16 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Flow - A YouTube Client That Learns With You" />
     <meta name="twitter:description" content="A modern, privacy-first Android YouTube client with an on-device recommendation engine." />
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     
-    <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0A0A0A" />
 
     <script>
       (function () {
         try {
           var saved = localStorage.getItem('flow-theme');
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
+          if (saved !== 'light') {
             document.documentElement.classList.add('dark');
           }
         } catch (e) {}

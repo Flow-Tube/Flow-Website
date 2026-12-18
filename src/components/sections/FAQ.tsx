@@ -127,7 +127,7 @@ export function FAQ() {
     }
 
     return (
-        <Section id="faq" fullHeight={false} className="bg-bg-primary border-b border-border-subtle py-24 md:py-32">
+        <Section id="faq" fullHeight={false} className="py-16 md:py-24">
             <div className="max-w-7xl mx-auto px-4 md:px-8">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                     <FadeIn className="lg:col-span-4">
@@ -135,7 +135,7 @@ export function FAQ() {
                             <p className="kicker mb-4">04 &middot; FAQ</p>
                             <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.035em] leading-[1.02] text-text-primary mb-5">
                                 Asked and{' '}
-                                <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">answered.</span>
+                                <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">answered.</span>
                             </h2>
                             <p className="text-text-secondary leading-relaxed">
                                 Didn't find yours? Ask on{' '}

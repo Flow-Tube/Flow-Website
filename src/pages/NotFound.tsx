@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button'
 
 export function NotFound() {
     return (
-        <div className="relative min-h-screen bg-bg-primary text-text-primary flex flex-col overflow-hidden selection:bg-accent-primary/20">
+        <div className="relative min-h-screen text-text-primary flex flex-col overflow-hidden selection:bg-accent-primary/20">
             <Header />
             
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-4xl pointer-events-none z-0">

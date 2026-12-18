@@ -98,7 +98,7 @@ export function Patrons() {
     }
 
     return (
-        <div className="relative min-h-screen bg-bg-primary text-text-primary flex flex-col">
+        <div className="relative min-h-screen text-text-primary flex flex-col">
             <Header />
 
             <main className="flex-1 w-full pt-32 md:pt-40 pb-24">
@@ -107,7 +107,7 @@ export function Patrons() {
                         <p className="kicker mb-5">Patrons</p>
                         <h1 className="text-5xl md:text-7xl font-semibold tracking-[-0.035em] leading-[0.98] mb-6">
                             The people behind{' '}
-                            <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">Flow.</span>
+                            <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">Flow.</span>
                         </h1>
                         <p className="text-lg text-text-secondary max-w-2xl leading-relaxed">
                             Flow is free, open-source, and funded entirely by the people who use it.
@@ -209,7 +209,7 @@ export function Patrons() {
                                 <p className="kicker mb-4">Join them</p>
                                 <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] leading-tight text-text-primary mb-3">
                                     Want your name on{' '}
-                                    <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">this page?</span>
+                                    <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">this page?</span>
                                 </h2>
                                 <p className="text-text-secondary max-w-xl leading-relaxed">
                                     Donate on Open Collective, where every donation and expense is public, or join a Patreon tier

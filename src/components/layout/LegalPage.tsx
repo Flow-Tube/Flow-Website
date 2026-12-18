@@ -20,7 +20,7 @@ export function LegalPage({ kicker, title, accent, updated, intro, sections }: {
     sections: LegalSection[]
 }) {
     return (
-        <div className="relative min-h-screen bg-bg-primary text-text-primary flex flex-col">
+        <div className="relative min-h-screen text-text-primary flex flex-col">
             <Header />
 
             <main className="flex-1 w-full pt-32 md:pt-40 pb-24">
@@ -29,7 +29,7 @@ export function LegalPage({ kicker, title, accent, updated, intro, sections }: {
                         <p className="kicker mb-5">{kicker}</p>
                         <h1 className="text-5xl md:text-7xl font-semibold tracking-[-0.035em] leading-[0.98] mb-6">
                             {title}{' '}
-                            <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">{accent}</span>
+                            <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">{accent}</span>
                         </h1>
                         <p className="kicker">Last updated {updated}</p>
                         <div className="legal mt-8 max-w-[65ch] text-lg">{intro}</div>

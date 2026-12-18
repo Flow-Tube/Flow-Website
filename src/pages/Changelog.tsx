@@ -291,7 +291,7 @@ export function ChangelogPage() {
         .filter(r => !q || r.sections.length > 0)
 
     return (
-        <div className="relative min-h-screen bg-bg-primary text-text-primary flex flex-col">
+        <div className="relative min-h-screen text-text-primary flex flex-col">
             <Header />
 
             <main className="flex-1 w-full pt-32 md:pt-40 pb-24">

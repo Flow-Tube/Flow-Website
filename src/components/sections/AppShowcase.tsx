@@ -43,7 +43,7 @@ function StripLabel({ title, note }: { title: string; note: string }) {
 
 export function AppShowcase() {
     return (
-        <section id="showcase" className="bg-bg-secondary border-b border-border-subtle py-20 md:py-28 overflow-hidden">
+        <section id="showcase" className="py-16 md:py-24 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 md:px-8 mb-12 md:mb-16">
                 <FadeIn>
                     <p className="kicker mb-4">01 &middot; Every Screen</p>
@@ -58,12 +58,14 @@ export function AppShowcase() {
                 </FadeIn>
             </div>
 
-            <StripLabel title="Android" note="Available Now" />
-            <div className="marquee w-full mb-14 md:mb-16">
-                <div className="marquee-track flex w-max gap-6 md:gap-8">
+            <FadeIn>
+                <StripLabel title="Android" note="Available Now" />
+            </FadeIn>
+            <div className="marquee marquee-fade w-full mb-16 md:mb-20 py-6">
+                <div className="marquee-track flex w-max gap-6 md:gap-8 items-start">
                     {[...mobileScreens, ...mobileScreens].map((screen, i) => (
-                        <figure key={i} className="shrink-0 w-[170px] md:w-[210px]">
-                            <div className="aspect-[1/2.16] rounded-2xl border border-border-subtle bg-bg-primary overflow-hidden">
+                        <figure key={i} className="shot shot-phone shrink-0 w-[170px] md:w-[210px]" data-offset={i % 2}>
+                            <div className="shot-frame aspect-[1/2.16] rounded-[28px] overflow-hidden">
                                 <img
                                     src={screen.src}
                                     alt={`Flow on Android: ${screen.label}`}
@@ -71,31 +73,36 @@ export function AppShowcase() {
                                     className="w-full h-full object-cover"
                                 />
                             </div>
-                            <figcaption className="kicker mt-3 text-center">{screen.label}</figcaption>
+                            <figcaption className="shot-caption kicker mt-4 text-center">{screen.label}</figcaption>
                         </figure>
                     ))}
                 </div>
             </div>
 
-            <StripLabel title="Windows &middot; Linux &middot; macOS" note="Rust + Tauri 2 &middot; Beta" />
-            <div className="marquee w-full">
-                <div className="marquee-track marquee-track-reverse flex w-max gap-6 md:gap-8" style={{ animationDuration: '70s' }}>
+            <FadeIn>
+                <StripLabel title="Windows &middot; Linux &middot; macOS" note="Rust + Tauri 2 &middot; Beta" />
+            </FadeIn>
+            <div className="marquee marquee-fade w-full py-6">
+                <div className="marquee-track marquee-track-reverse flex w-max gap-6 md:gap-8 items-start" style={{ animationDuration: '70s' }}>
                     {[...desktopScreens, ...desktopScreens].map((screen, i) => (
-                        <figure key={i} className="shrink-0 w-[340px] md:w-[440px]">
-                            <div className="relative aspect-[16/10] rounded-xl border border-border-subtle bg-bg-primary overflow-hidden">
-                                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-                                    <img src="/flow-icon.svg" alt="" className="w-8 h-8 opacity-40" />
-                                    <span className="kicker">{screen.label}</span>
+                        <figure key={i} className="shot shot-desktop shrink-0 w-[340px] md:w-[440px]" data-offset={i % 2}>
+                            <div className="shot-frame relative rounded-xl overflow-hidden">
+                                <div className="shot-bar" aria-hidden="true"><i /><i /><i /></div>
+                                <div className="relative aspect-[16/10]">
+                                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
+                                        <img src="/flow-icon.svg" alt="" className="w-8 h-8 opacity-40" />
+                                        <span className="kicker">{screen.label}</span>
+                                    </div>
+                                    <img
+                                        src={screen.src}
+                                        alt={`Flow on desktop: ${screen.label}`}
+                                        loading="lazy"
+                                        className="relative w-full h-full object-cover"
+                                        onError={(e) => { e.currentTarget.style.display = 'none' }}
+                                    />
                                 </div>
-                                <img
-                                    src={screen.src}
-                                    alt={`Flow on desktop: ${screen.label}`}
-                                    loading="lazy"
-                                    className="relative w-full h-full object-cover"
-                                    onError={(e) => { e.currentTarget.style.display = 'none' }}
-                                />
                             </div>
-                            <figcaption className="kicker mt-3 text-center">{screen.label}</figcaption>
+                            <figcaption className="shot-caption kicker mt-4 text-center">{screen.label}</figcaption>
                         </figure>
                     ))}
                 </div>

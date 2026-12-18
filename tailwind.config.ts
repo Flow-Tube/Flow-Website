@@ -24,10 +24,10 @@ const config: Config = {
                 'border-subtle': 'var(--border-subtle)',
             },
             fontFamily: {
-                sans: ['Inter', 'system-ui', 'sans-serif'],
-                display: ['"Instrument Sans"', 'Inter', 'system-ui', 'sans-serif'],
-                serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-                mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+                sans: ['"Mona Sans"', 'system-ui', 'sans-serif'],
+                display: ['"Mona Sans"', 'system-ui', 'sans-serif'],
+                serif: ['"Mona Sans"', 'system-ui', 'sans-serif'],
+                mono: ['"Mona Sans"', 'system-ui', 'sans-serif'],
             },
             fontSize: {
                 'hero': ['clamp(3rem, 10vw, 8rem)', { lineHeight: '1', letterSpacing: '-0.04em' }],

@@ -20,14 +20,14 @@ const points = [
 
 export function NeuroEngine() {
     return (
-        <Section id="neuro-engine" fullHeight={false} className="bg-bg-secondary border-b border-border-subtle py-24 md:py-32">
+        <Section id="neuro-engine" fullHeight={false} className="py-16 md:py-24">
             <div className="max-w-7xl mx-auto px-4 md:px-8">
                 <FadeIn>
                     <div className="mb-16 md:mb-20 max-w-3xl">
                         <p className="kicker mb-4">03 &middot; The Engine</p>
                         <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.035em] leading-[1.02] text-text-primary mb-6">
                             It learns what you like.{' '}
-                            <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">It tells no one.</span>
+                            <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">It tells no one.</span>
                         </h2>
                         <p className="text-lg text-text-secondary leading-relaxed">
                             FlowNeuro builds your feed from what you watch, skip and search. It keeps what it learns

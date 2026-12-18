@@ -71,13 +71,13 @@ export function Support() {
     }
 
     return (
-        <Section id="support" fullHeight={false} className="py-24 md:py-32 bg-bg-secondary border-b border-border-subtle">
+        <Section id="support" fullHeight={false} className="py-16 md:py-24">
             <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
                 <FadeIn className="lg:col-span-5">
                     <p className="kicker mb-4">05 &middot; Support</p>
                     <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.035em] leading-[1.02] text-text-primary mb-6">
                         Free forever.{' '}
-                        <span className="whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">Funded by you.</span>
+                        <span className="sm:whitespace-nowrap font-serif italic font-normal tracking-[-0.01em] text-text-muted">Funded by you.</span>
                     </h2>
                     <p className="text-lg text-text-secondary leading-relaxed">
                         Flow has no ads, no telemetry and no paid tier, so there's no revenue except what the
